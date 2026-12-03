@@ -1,0 +1,29 @@
+# ========================================================
+# SPIRIT OF ARABIAN — Robots.txt Directives
+# Designed for Optimal Search Engine Indexing & Google AdSense Crawlers
+# ========================================================
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# Explicit permissions for Google Search Engine & AdSense Review Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /images/
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+# XML Sitemap Pointer
+Sitemap: https://spiritofarabian.com/sitemap.xml
+

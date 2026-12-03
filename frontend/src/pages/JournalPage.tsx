@@ -3,20 +3,29 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Clock, BookOpen, Loader2 } from "lucide-react";
 import { Reveal, SectionHead } from "../components/ui";
 import { journalService, type JournalArticleDocument } from "../services/journalService";
+import { JOURNAL_ARTICLES } from "../data";
+import AdSenseUnit from "../components/AdSenseUnit";
 
 export default function JournalPage() {
-  const [articles, setArticles] = useState<JournalArticleDocument[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [articles, setArticles] = useState<JournalArticleDocument[]>(JOURNAL_ARTICLES as any);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
     journalService
-      .getArticles({ limit: 10 })
+      .getArticles({ limit: 20 })
       .then((res) => {
         if (!isMounted) return;
-        setArticles(res.articles || []);
+        if (res?.articles && res.articles.length > 0) {
+          setArticles(res.articles);
+        } else {
+          setArticles(JOURNAL_ARTICLES as any);
+        }
       })
-      .catch((err) => console.error("Error loading journal articles:", err))
+      .catch((err) => {
+        console.warn("Falling back to local curated articles:", err);
+        if (isMounted) setArticles(JOURNAL_ARTICLES as any);
+      })
       .finally(() => {
         if (isMounted) setLoading(false);
       });
@@ -104,6 +113,9 @@ export default function JournalPage() {
                 </Reveal>
               </div>
             )}
+
+            {/* AdSense In-Feed / Editorial Banner */}
+            <AdSenseUnit className="max-w-4xl mx-auto my-10" />
 
             {/* Remaining Articles Grid */}
             {others.length > 0 && (

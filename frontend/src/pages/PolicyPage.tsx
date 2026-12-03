@@ -19,6 +19,7 @@ import {
 import { FAQS } from "../data";
 import { cn } from "../utils/cn";
 import { policyService, type PolicyDocument, type SiteSettings } from "../services/policyService";
+import { DEFAULT_POLICIES } from "../data/defaultPolicies";
 
 export type PolicyTab =
   | "shipping"
@@ -105,8 +106,12 @@ export default function PolicyPage({ initialTab = "shipping" }: PolicyPageProps)
     };
   }, []);
 
-  // Find current active policy from dynamic data
-  const currentPolicy = policies.find((p) => p.policy_type === activeTab);
+  // Find current active policy from dynamic data or rich default legal charter
+  const matchedDbPolicy = policies.find((p) => p.policy_type === activeTab);
+  const currentPolicy: any =
+    matchedDbPolicy && matchedDbPolicy.sections && matchedDbPolicy.sections.length >= 3
+      ? matchedDbPolicy
+      : DEFAULT_POLICIES[activeTab] || matchedDbPolicy;
 
   // Support Contacts
   const supportEmail = settings?.supportEmail || "concierge@spiritofarabian.com";

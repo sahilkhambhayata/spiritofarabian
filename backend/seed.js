@@ -243,29 +243,53 @@ const seedDatabase = async () => {
       },
       {
         policy_type: "privacy",
-        title: "Patron Privacy & Confidentiality",
+        title: "Patron Privacy & Cookie Charter",
         path: "/privacy-policy",
-        subtitle: "We guard your personal fragrance portfolio with bank-grade encryption.",
+        subtitle: "Complete transparency regarding personal data, advertising cookies, and security.",
+        highlights: [
+          { icon: "Lock", title: "256-Bit SSL", description: "All client transactions and correspondence are safeguarded." },
+          { icon: "ShieldCheck", title: "Zero Data Sale", description: "We never monetize or sell personal identifiers or perfume consultations." },
+          { icon: "Sparkles", title: "GDPR & AdSense Compliant", description: "Compliant with Google advertising standards and privacy frameworks." },
+        ],
         sections: [
-          { heading: "Privacy Integrity", content: "Spirit of Arabian never sells, monetizes, or distributes our patrons' contact records or custom fragrance recipes to third parties." },
+          { heading: "1. Scope and Commitment", content: "SPIRIT OF ARABIAN values the sacred privacy of our patrons and online visitors. This Privacy Policy outlines how we collect, process, safeguard, and utilize personal data when you explore our boutique website, consult our fragrance concierge, purchase hand-blended attar extraits, or interact with our editorial journal." },
+          { heading: "2. Information We Collect", content: "We collect direct patron information (full name, shipping address, telephone, email), transactional order references processed via PCI-DSS gateways, and log file technical diagnostics (IP addresses, browser types, timestamps) for site optimization and security." },
+          { heading: "3. Google AdSense, Cookies & Web Beacons", content: "Our website may partner with third-party advertising networks, specifically Google AdSense, to serve non-intrusive, relevant advertisements across our educational content. Google, as a third-party vendor, uses cookies (including the DoubleClick DART cookie) to serve ads to our users based on their visits to our site and other sites across the Internet. Users may opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com) or the Network Advertising Initiative (https://optout.networkadvertising.org)." },
+          { heading: "4. Children's Privacy (COPPA)", content: "We do not knowingly solicit or collect personally identifiable information from children under 16 years of age. Any records identified as belonging to minors will be expunged promptly upon notification." },
+          { heading: "5. Patron Rights & Contact", content: "Patrons retain the right to access, rectify, or request erasure of personal data under GDPR and relevant global frameworks by contacting concierge@spiritofarabian.com." },
         ],
       },
       {
         policy_type: "terms",
         title: "Terms & Conditions of Service",
         path: "/terms-of-service",
-        subtitle: "Authenticity and pure botanical stewardship charter.",
+        subtitle: "The legal covenant governing patronage, intellectual property, and artisanal offerings.",
+        highlights: [
+          { icon: "FileText", title: "Artisanal Stewardship", description: "100% alcohol-free certified natural and organic aromatic essences." },
+          { icon: "ShieldCheck", title: "Protected IP", description: "All formulations, bottle designs, photography, and literature are copyrighted." },
+          { icon: "Sparkles", title: "Fair Patron Covenant", description: "Transparent order fulfillment, secure transactions, and ethical service." },
+        ],
         sections: [
-          { heading: "Purity Guarantee", content: "All attars are certified 0% alcohol, cruelty-free, and formulated exclusively with high-grade natural and organic aromatic essences." },
+          { heading: "1. Acceptance of Covenant", content: "By accessing SPIRIT OF ARABIAN, browsing our collections, utilizing our Scent Diagnostic Quiz, or placing an order, you agree to be bound by these Terms & Conditions and all applicable statutory regulations." },
+          { heading: "2. Purity & Natural Variations", content: "All attars are certified 0% alcohol, cruelty-free, and formulated exclusively with high-grade natural and organic aromatic essences. Minor batch variances in hue or initial maturation are natural hallmarks of authentic artisan perfumery." },
+          { heading: "3. Intellectual Property Rights", content: "All trademarks, bottle designs, fragrance names, visual photography, video reviews, and journal essays are protected under intellectual property statutes." },
+          { heading: "4. Limitation of Liability & Law", content: "SPIRIT OF ARABIAN liability is limited strictly to the purchase price of the product. Governed in accordance with the substantive laws of India and UAE." },
         ],
       },
       {
         policy_type: "refund",
         title: "Refund & Satisfaction Guarantee",
         path: "/refund-policy",
-        subtitle: "Transparent refund processing within 3–5 business days.",
+        subtitle: "Clear, swift, and transparent reimbursement within 3–5 business days.",
+        highlights: [
+          { icon: "ShieldCheck", title: "3–5 Business Days", description: "Instant initiation upon quality inspection at our atelier." },
+          { icon: "RotateCcw", title: "Direct Source Credit", description: "Reimbursed directly to your original UPI, Credit Card, or Bank account." },
+          { icon: "Sparkles", title: "Zero Hidden Deductions", description: "Full purchase price credited with no restocking fees." },
+        ],
         sections: [
-          { heading: "Refund Timelines", content: "Approved refunds are credited directly back to the original UPI, Card, or Netbanking source within 3 to 5 business days." },
+          { heading: "1. Refund Timelines", content: "Approved refunds are credited directly back to the original UPI, Card, or Netbanking source within 3 to 5 business days upon atelier inspection." },
+          { heading: "2. Store Credit Bonus", content: "Patrons may elect to receive an instant Maison Store Credit voucher valued at 110% of their return value, usable across any current or seasonal limited edition extraits." },
+          { heading: "3. Non-Refundable Items", content: "Flacons where the primary cellophane or wax seal has been opened or personalized bespoke formulations are not eligible for monetary refund." },
         ],
       },
     ];
@@ -476,6 +500,140 @@ const seedDatabase = async () => {
       await demoOrder1.save();
       console.log("✅ Demo Order SOA-89421 & Shipment seeded");
     }
+
+    // 10. Seed Rich Editorial Journal Articles for Google AdSense & SEO
+    console.log("Seeding Haute Parfumerie Journal Articles...");
+    const articles = [
+      {
+        slug: "taif-rose-dawn-harvest",
+        title: "The 5AM Harvest: Distilling Taif’s Gilded Mountain Roses",
+        excerpt: "Why the world’s most precious 30-petal Damask roses must be hand-picked before sunrise strikes the high mountain valleys of Al-Hada.",
+        category: "Artisanal Harvest",
+        readTime: "7 min read",
+        coverImage: "/images/rose-sultane.jpg",
+        author: "Tariq Al-Mansoor, Master Distiller",
+        content: `High in the misty terraced valleys of Al-Hada, perched 2,000 meters above the shimmering Red Sea, bloom the legendary 30-petal Damask roses that have perfumed caliphs, sultans, and noble courts for centuries.\n\nThe annual spring harvest is a relentless race against morning sunlight. As soon as the desert dawn strikes the delicate petals, ambient thermal energy begins evaporating the most precious volatile terpenes—geraniol, citronellol, and phenyl ethanol. By 4:30 AM, our generational farming families are already woven through the thorny bushes, gently plucking blooms by hand into traditional willow baskets.\n\nBy 9:00 AM, over forty thousand freshly harvested petals are sealed within antique copper alembic stills (deg and bapka system), submerged in pure mountain spring water for a slow 14-day hydro-distillation.\n\nIt requires approximately 40,000 hand-picked blossoms to yield less than a single tola of pure rose ruh. The resulting Rose Sultane extrait exhibits an intoxicating multidimensional aroma that stays alive on skin for over fourteen hours.`,
+      },
+      {
+        slug: "science-of-pure-oil-vs-alcohol",
+        title: "Why Pure Perfume Oil Outlasts 100 Alcohol Sprays: The Science of Sillage",
+        excerpt: "A deep dive into skin lipid binding, evaporation kinetics, and why pure botanical extraits outshine volatile commercial sprays.",
+        category: "Olfactory Science",
+        readTime: "8 min read",
+        coverImage: "/images/ritual.jpg",
+        author: "Dr. Hélène Laurent, Cosmetic Biochemist",
+        content: `Commercial eau de parfum is overwhelmingly an ethanol delivery vehicle: 80% to 88% of every bottle is denatured ethyl alcohol, engineered to flash-evaporate violently within the initial minutes of application.\n\nWhile this generates rapid room projection, it strips skin lipids and exhausts 70% of aromatic compounds within ninety minutes.\n\nAttar extraits operate under lipid solubility principles. Pure botanical carrier oils share the molecular lipid profile of human sebum, integrating directly into the stratum corneum. Body heat acts as a gentle continuous engine steadily releasing notes over 14 to 24 hours.`,
+      },
+      {
+        slug: "cambodian-oud-oak-maturation",
+        title: "The Patience of Wood: Eight Years of French Oak Maturation in Wild Agarwood",
+        excerpt: "How extended cellaring in toasted oak barrels rounds wild Pursat agarwood’s feral edge into velvety imperial majesty.",
+        category: "Heritage Cellar",
+        readTime: "9 min read",
+        coverImage: "/images/oud-imperial.jpg",
+        author: "Alexandre Vance, Founder",
+        content: `Wild agarwood from Pursat, Cambodia, possesses an intensely pungent, animalic power when freshly distilled. At SPIRIT OF ARABIAN, we commit raw distillates to lightly toasted French oak barrels for eight years.\n\nMicro-oxygenation through the wood pores allows tannins and oak lactones to round off sharp sulfurous notes, transmuting them into warm facets of dried stone fruit, leather, and dark honey.\n\nThe resulting Oud Impérial is an aristocratic masterpiece that continues to gain value and complexity for decades.`,
+      },
+      {
+        slug: "the-art-of-attar-layering",
+        title: "The Royal Art of Attar Layering: Crafting an Unforgettable Signature Scent",
+        excerpt: "A masterclass in pairing contrasting densities, molecular weights, and pulse-point rituals to engineer a fragrance completely unique to you.",
+        category: "Masterclass",
+        readTime: "7 min read",
+        coverImage: "/images/hero-perfume.jpg",
+        author: "Zayd Al-Hashimi, Senior Perfumer",
+        content: `In the royal courts of the Levant, wearing a single unblended fragrance was considered amateur. True aristocrats always layered dense balsamic resins with radiant florals and clean musks.\n\nAnchor with dark agarwood or amber at warm pulse points, bridge with a romantic rose heart, and crown with crystalline white botanical musk across collarbones for radiant projection.`,
+      },
+      {
+        slug: "kannauj-the-perfume-capital",
+        title: "Kannauj: The 1,000-Year-Old Clay and Copper Heritage of India’s Perfume Capital",
+        excerpt: "Exploring the living ancient technology of deg-bapka distillation, petrichor Mitti attar, and the riverbank artisans of Uttar Pradesh.",
+        category: "Heritage Cellar",
+        readTime: "8 min read",
+        coverImage: "/images/arabian-brand-assets.jpg",
+        author: "Ananya Sharma, Botanical Historian",
+        content: `Along the banks of the Ganges River lies Kannauj, where artisans have practiced hydro-distillation in hand-beaten copper degs over wood fires for a millennium.\n\nHere, half-baked alluvial clay is distilled into sandalwood oil to produce Mitti Attar—the pure aroma of first rain on dry summer soil.`,
+      },
+      {
+        slug: "understanding-fragrance-pyramid",
+        title: "Demystifying Fragrance Pyramids: How Top, Heart, and Base Notes Unfold",
+        excerpt: "Learn how molecular weights dictate volatility, how transition accords bridge contrasting layers, and how to train your nose to detect subtle undertones.",
+        category: "Olfactory Science",
+        readTime: "6 min read",
+        coverImage: "/images/discovery-set.jpg",
+        author: "Dr. Hélène Laurent, Cosmetic Biochemist",
+        content: `Fragrance architecture rests upon volatile Top notes (citrus, aldehydes), harmonic Heart notes (rose, jasmine, saffron), and deep, resonant Base anchors (agarwood, amber resins, roots).\n\nA truly great extrait achieves seamless transitions between layers without jarring shifts.`,
+      },
+      {
+        slug: "amber-vs-ambergris",
+        title: "Amber vs. Ambergris: Demystifying Perfumery’s Most Misunderstood Golden Accords",
+        excerpt: "Clearing the confusion between fossilized tree resins, floating ocean ambergris, and sweet botanical amber accords.",
+        category: "Artisanal Harvest",
+        readTime: "7 min read",
+        coverImage: "/images/oud-imperial.jpg",
+        author: "Alexandre Vance, Founder",
+        content: `Amber is a warm botanical resin accord (labdanum, benzoin, vanilla), while ambergris is a rare oceanic secretion cured by seawater and sunshine over decades.\n\nOur formulations honor both: fossilized Himalayan amber for sweetness, and ethically gathered ocean-cast ambergris for radiant animalic sillage.`,
+      },
+      {
+        slug: "alcohol-free-benefits",
+        title: "7 Uncompromising Benefits of Alcohol-Free Attar Oils for Sensitive Skin and Wellbeing",
+        excerpt: "Why discerning fragrance lovers worldwide are abandoning commercial alcohol sprays in favor of pure botanical extraits.",
+        category: "Olfactory Science",
+        readTime: "6 min read",
+        coverImage: "/images/ritual.jpg",
+        author: "Dr. Hélène Laurent, Cosmetic Biochemist",
+        content: `Pure attar oils are hypoallergenic, promote skin moisture, last 14-20 continuous hours, prevent indoor aerosol pollution, and align seamlessly with sacred rituals and halal lifestyles.`,
+      },
+      {
+        slug: "how-to-store-precious-attars",
+        title: "How to Store, Preserve, and Vintage-Age Rare Attar Oils: The Connoisseur’s Handbook",
+        excerpt: "Essential guidelines on ultraviolet light defense, ambient humidity, flacon sealing, and vintage maturation dynamics.",
+        category: "Masterclass",
+        readTime: "6 min read",
+        coverImage: "/images/arabian-vault-box.jpg",
+        author: "Zayd Al-Hashimi, Senior Perfumer",
+        content: `Defend oils against ultraviolet breakdown by storing in opaque velvet-lined coffrets. Maintain a stable ambient temperature (16°C to 22°C) away from high-humidity bathrooms to allow smooth vintage maturation.`,
+      },
+      {
+        slug: "the-mystique-of-pure-musk",
+        title: "Botanical Musk vs. Synthetic Ketones: The Clean Chemistry of Musk Céleste",
+        excerpt: "Tracing the evolution of perfumery’s most captivating note from ancient cruelty-free botanical substitutes to radiant modern clean extraits.",
+        category: "Olfactory Science",
+        readTime: "7 min read",
+        coverImage: "/images/rose-sultane.jpg",
+        author: "Dr. Hélène Laurent, Cosmetic Biochemist",
+        content: `Instead of animal deer musk or petrochemical synthetic musks, we extract clean botanical macrocyclic ambrettolide from cold-pressed ambrette seeds and angelica roots for silky, intimate elegance.`,
+      },
+      {
+        slug: "frankincense-and-myrrh-origins",
+        title: "Tears of the Desert: The Sacred Resin Route of Frankincense & Omani Myrrh",
+        excerpt: "Following the historic incense trails through Dhofar’s arid wadis and the ancestral harvesting of Boswellia sacra gum resin.",
+        category: "Artisanal Harvest",
+        readTime: "8 min read",
+        coverImage: "/images/oud-imperial.jpg",
+        author: "Tariq Al-Mansoor, Master Distiller",
+        content: `From limestone cliffs in Dhofar, Oman, Boswellia sacra trees yield crystalline tears of Royal Green Hojari frankincense, offering fresh notes of lime peel, pine needles, and sweet balsamic peace.`,
+      },
+      {
+        slug: "the-evolution-of-arabic-perfumery",
+        title: "From Silk Road Caravans to Modern Niche Haute Parfumerie: The 14-Century Legacy of Arabian Attars",
+        excerpt: "How the golden age of Islamic science, Ibn Sina’s steam alembic inventions, and centuries of spice routes shaped global modern luxury perfumery.",
+        category: "Heritage Cellar",
+        readTime: "9 min read",
+        coverImage: "/images/hero-perfume.jpg",
+        author: "Ananya Sharma, Botanical Historian",
+        content: `From Ibn Sina's 10th-century steam condensing inventions to the royal courts of Cordoba and Baghdad, Arabian perfumery laid the foundations for global haute parfumerie.`,
+      },
+    ];
+
+    for (const art of articles) {
+      await Journal.findOneAndUpdate(
+        { slug: art.slug },
+        { $set: { ...art, isPublished: true } },
+        { upsert: true, new: true }
+      );
+    }
+    console.log(`✅ ${articles.length} Haute Parfumerie Articles seeded into Journal!`);
 
     console.log("\n==================================================");
     console.log("👑 SPIRIT OF ARABIAN DATABASE SEEDING COMPLETE!");

@@ -2,30 +2,45 @@ import { useState, useEffect } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { Clock, ArrowLeft, Loader2, Share2, Sparkles } from "lucide-react";
 import { journalService, type JournalArticleDocument } from "../services/journalService";
+import { JOURNAL_ARTICLES } from "../data";
+import AdSenseUnit from "../components/AdSenseUnit";
 
 export default function JournalArticlePage() {
   const { slug } = useParams<{ slug: string }>();
-  const [article, setArticle] = useState<JournalArticleDocument | null>(null);
-  const [related, setRelated] = useState<JournalArticleDocument[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [article, setArticle] = useState<JournalArticleDocument | null>(() => {
+    if (!slug) return null;
+    return (JOURNAL_ARTICLES.find((a) => a.slug === slug) as any) || null;
+  });
+  const [related, setRelated] = useState<JournalArticleDocument[]>(() => {
+    return (JOURNAL_ARTICLES.filter((a) => a.slug !== slug).slice(0, 2) as any);
+  });
+  const [loading, setLoading] = useState(false);
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
     if (!slug) return;
 
-    setLoading(true);
-    setNotFound(false);
+    const localMatch = JOURNAL_ARTICLES.find((a) => a.slug === slug);
 
     journalService
       .getBySlug(slug)
       .then((doc) => {
         if (!isMounted) return;
-        setArticle(doc);
+        if (doc && doc.title) {
+          setArticle(doc);
+        } else if (localMatch) {
+          setArticle(localMatch as any);
+        } else {
+          setNotFound(true);
+        }
       })
       .catch((err) => {
-        console.error("Error fetching journal article:", err);
-        if (isMounted) setNotFound(true);
+        if (localMatch) {
+          if (isMounted) setArticle(localMatch as any);
+        } else {
+          if (isMounted) setNotFound(true);
+        }
       })
       .finally(() => {
         if (isMounted) setLoading(false);
@@ -36,10 +51,18 @@ export default function JournalArticlePage() {
       .getArticles({ limit: 4 })
       .then((res) => {
         if (!isMounted) return;
-        const filtered = (res.articles || []).filter((a) => a.slug !== slug);
-        setRelated(filtered.slice(0, 2));
+        const fetched = (res.articles || []).filter((a) => a.slug !== slug);
+        if (fetched.length > 0) {
+          setRelated(fetched.slice(0, 2));
+        } else {
+          setRelated(JOURNAL_ARTICLES.filter((a) => a.slug !== slug).slice(0, 2) as any);
+        }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (isMounted) {
+          setRelated(JOURNAL_ARTICLES.filter((a) => a.slug !== slug).slice(0, 2) as any);
+        }
+      });
 
     return () => {
       isMounted = false;
@@ -117,10 +140,16 @@ export default function JournalArticlePage() {
         {/* Article Content */}
         <div className="mt-12 space-y-6 text-sm sm:text-base leading-relaxed text-sand/90 border-b border-gold/15 pb-12">
           {paragraphs.map((paragraph, i) => (
-            <p key={i} className="first-letter:font-display first-letter:text-4xl first-letter:font-bold first-letter:text-gold-light first-letter:mr-1">
-              {paragraph}
-            </p>
+            <div key={i} className="space-y-6">
+              <p className="first-letter:font-display first-letter:text-4xl first-letter:font-bold first-letter:text-gold-light first-letter:mr-1">
+                {paragraph}
+              </p>
+              {i === 1 && paragraphs.length > 2 && (
+                <AdSenseUnit className="my-8" />
+              )}
+            </div>
           ))}
+          <AdSenseUnit className="mt-10" />
         </div>
 
         {/* Author Footer & Share */}
