@@ -10,7 +10,7 @@ interface AdSenseUnitProps {
 }
 
 export default function AdSenseUnit({
-  client = "ca-pub-XXXXXXXXXXXXXXXX",
+  client = "ca-pub-8914525867528966",
   slot,
   format = "auto",
   responsive = true,
